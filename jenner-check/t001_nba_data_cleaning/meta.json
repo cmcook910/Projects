@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_nba_data_cleaning",
+  "source_file": "NBA_Data_Cleaning.sas",
+  "source_blob_sha": "5f75f6ece2e11783158c701321770548f82a5397",
+  "source_commit": "c6748d739300ecc08ee865478c192a762ae0ae54",
+  "notes": "Import/subset/export script for NBA shot data. Data steps and PROC IMPORT/EXPORT unchanged; the two raw CSVs are written in autoexec.sas from rows of LeBron.csv (plus 3 rows with slugSeason 2015-16), and ~/RAWData and ~/MySASData paths are rewritten to the working directory."
+}
