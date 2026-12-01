@@ -1,0 +1,219 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in raw CSVs for the two PROC IMPORT inputs: rows taken from this repo's LeBron.csv */
+5          filename raw './NBA_19_22_Shots.csv';
+NOTE: Fileref RAW assigned to ./NBA_19_22_Shots.csv.
+6          data _null_;
+7            file raw;
+8            put 'yearSeason,slugSeason,idTeam,idPlayer,typeGrid,namePlayer,nameTeam,typeEvent,typeAction,typeShot,dateGame,slugTeamHome,slugTeamAway,idGame,idEvent,numberPeriod,minutesRemaining,zoneBasic,nameZone,slugZone,zoneRange,locationX,locationY,secondsRemaining,distanceShot,isShotAttempted,isShotMade,groupPosition,slugPosition';
+9            put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Turnaround Fadeaway shot,2PT Field Goal,20171103,WAS,CLE,21700122,653,4,0,In The Paint (Non-RA),Center,C,Less Than 8 ft.,-45,49,52,6,TRUE,TRUE,F,PF';
+10           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Turnaround Jump Shot,2PT Field Goal,20171103,WAS,CLE,21700122,641,4,1,Mid-Range,Right Side,R,8-16 ft.,111,55,9,12,TRUE,FALSE,F,PF';
+11           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Turnaround Jump Shot,2PT Field Goal,20171103,WAS,CLE,21700122,634,4,1,Mid-Range,Left Side,L,16-24 ft.,-181,11,45,18,TRUE,FALSE,F,PF';
+12           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Driving Finger Roll Layup,2PT Field Goal,20171103,WAS,CLE,21700122,627,4,2,Restricted Area,Center,C,Less Than 8 ft.,-6,11,18,1,TRUE,TRUE,F,PF';
+13           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Pullup Jump shot,3PT Field Goal,20171103,WAS,CLE,21700122,625,4,2,Above the Break 3,Center,C,24+ ft.,-90,281,53,29,TRUE,TRUE,F,PF';
+14           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Reverse Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,615,4,3,Restricted Area,Center,C,Less Than 8 ft.,8,4,43,0,TRUE,TRUE,F,PF';
+15           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Putback Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,601,4,4,Restricted Area,Center,C,Less Than 8 ft.,0,-6,40,0,TRUE,FALSE,F,PF';
+16           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,599,4,4,Restricted Area,Center,C,Less Than 8 ft.,-14,17,44,2,TRUE,FALSE,F,PF';
+17           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Turnaround Fadeaway shot,2PT Field Goal,20171103,WAS,CLE,21700122,595,4,5,Mid-Range,Left Side Center,LC,16-24 ft.,-126,115,25,17,TRUE,FALSE,F,PF';
+18           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Turnaround Fadeaway shot,2PT Field Goal,20171103,WAS,CLE,21700122,592,4,6,Mid-Range,Right Side,R,8-16 ft.,135,6,2,13,TRUE,TRUE,F,PF';
+19           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Driving Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,589,4,6,Restricted Area,Center,C,Less Than 8 ft.,3,8,41,0,TRUE,TRUE,F,PF';
+20           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Turnaround Jump Shot,2PT Field Goal,20171103,WAS,CLE,21700122,572,4,8,Mid-Range,Right Side,R,8-16 ft.,106,113,7,15,TRUE,TRUE,F,PF';
+21           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Running Reverse Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,537,4,10,Restricted Area,Center,C,Less Than 8 ft.,0,1,42,0,TRUE,TRUE,F,PF';
+22           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Step Back Jump shot,2PT Field Goal,20171103,WAS,CLE,21700122,514,3,0,Mid-Range,Left Side Center,LC,16-24 ft.,-136,113,2,17,TRUE,TRUE,F,PF';
+23           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Turnaround Fadeaway shot,2PT Field Goal,20171103,WAS,CLE,21700122,505,3,0,In The Paint (Non-RA),Center,C,8-16 ft.,-62,132,31,14,TRUE,TRUE,F,PF';
+24           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Turnaround Fadeaway shot,2PT Field Goal,20171103,WAS,CLE,21700122,492,3,1,Mid-Range,Right Side,R,8-16 ft.,129,0,24,12,TRUE,TRUE,F,PF';
+25           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Fadeaway Jump Shot,3PT Field Goal,20171103,WAS,CLE,21700122,458,3,3,Left Corner 3,Left Side,L,24+ ft.,-234,10,9,23,TRUE,FALSE,F,PF';
+26           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Fadeaway Jump Shot,2PT Field Goal,20171103,WAS,CLE,21700122,408,3,6,Restricted Area,Center,C,Less Than 8 ft.,0,-6,35,0,TRUE,TRUE,F,PF';
+27           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Putback Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,385,3,7,Restricted Area,Center,C,Less Than 8 ft.,0,-6,53,0,TRUE,TRUE,F,PF';
+28           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,352,3,10,Restricted Area,Center,C,Less Than 8 ft.,9,2,42,0,TRUE,TRUE,F,PF';
+29           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Pullup Jump shot,3PT Field Goal,20171103,WAS,CLE,21700122,344,3,11,Above the Break 3,Left Side Center,LC,24+ ft.,-190,167,21,25,TRUE,FALSE,F,PF';
+30           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Hook Shot,2PT Field Goal,20171103,WAS,CLE,21700122,330,2,0,In The Paint (Non-RA),Left Side,L,8-16 ft.,-59,100,6,11,TRUE,FALSE,F,PF';
+31           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Driving Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,318,2,0,Restricted Area,Center,C,Less Than 8 ft.,-2,5,38,0,TRUE,TRUE,F,PF';
+32           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,293,2,2,Restricted Area,Center,C,Less Than 8 ft.,3,17,19,1,TRUE,TRUE,F,PF';
+33           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Pullup Jump shot,2PT Field Goal,20171103,WAS,CLE,21700122,289,2,2,Mid-Range,Left Side Center,LC,16-24 ft.,-89,148,36,17,TRUE,FALSE,F,PF';
+34           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Pullup Jump shot,2PT Field Goal,20171103,WAS,CLE,21700122,282,2,3,Mid-Range,Right Side Center,RC,16-24 ft.,128,151,24,19,TRUE,FALSE,F,PF';
+35           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Step Back Jump shot,2PT Field Goal,20171103,WAS,CLE,21700122,271,2,3,Mid-Range,Left Side,L,16-24 ft.,-186,120,59,22,TRUE,TRUE,F,PF';
+36           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Pullup Jump shot,3PT Field Goal,20171103,WAS,CLE,21700122,133,1,0,Above the Break 3,Right Side Center,RC,24+ ft.,89,250,51,26,TRUE,TRUE,F,PF';
+37           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Turnaround Jump Shot,2PT Field Goal,20171103,WAS,CLE,21700122,125,1,2,Mid-Range,Left Side,L,8-16 ft.,-151,-6,8,15,TRUE,FALSE,F,PF';
+38           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Driving Dunk Shot,2PT Field Goal,20171103,WAS,CLE,21700122,105,1,3,Restricted Area,Center,C,Less Than 8 ft.,0,16,0,1,TRUE,TRUE,F,PF';
+39           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Driving Dunk Shot,2PT Field Goal,20171103,WAS,CLE,21700122,50,1,7,Restricted Area,Center,C,Less Than 8 ft.,13,6,31,1,TRUE,TRUE,F,PF';
+40           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Driving Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,47,1,7,Restricted Area,Center,C,Less Than 8 ft.,-2,9,51,0,TRUE,TRUE,F,PF';
+41           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Turnaround Hook Shot,2PT Field Goal,20171103,WAS,CLE,21700122,36,1,9,Restricted Area,Center,C,Less Than 8 ft.,5,11,11,1,TRUE,TRUE,F,PF';
+42           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Running Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,32,1,9,Restricted Area,Center,C,Less Than 8 ft.,1,26,39,2,TRUE,TRUE,F,PF';
+43         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref raw (/tmp/work/r_fadc3944064a4114a29ace0b27b3e763/NBA_19_22_Shots.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+44         filename raw clear;
+NOTE: Fileref RAW cleared.
+45
+46         filename raw './NBA_04_22_Shots.csv';
+NOTE: Fileref RAW assigned to ./NBA_04_22_Shots.csv.
+47         data _null_;
+48           file raw;
+49           put 'yearSeason,slugSeason,idTeam,idPlayer,typeGrid,namePlayer,nameTeam,typeEvent,typeAction,typeShot,dateGame,slugTeamHome,slugTeamAway,idGame,idEvent,numberPeriod,minutesRemaining,zoneBasic,nameZone,slugZone,zoneRange,locationX,locationY,secondsRemaining,distanceShot,isShotAttempted,isShotMade,groupPosition,slugPosition';
+50           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Turnaround Fadeaway shot,2PT Field Goal,20171103,WAS,CLE,21700122,653,4,0,In The Paint (Non-RA),Center,C,Less Than 8 ft.,-45,49,52,6,TRUE,TRUE,F,PF';
+51           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Turnaround Jump Shot,2PT Field Goal,20171103,WAS,CLE,21700122,641,4,1,Mid-Range,Right Side,R,8-16 ft.,111,55,9,12,TRUE,FALSE,F,PF';
+52           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Turnaround Jump Shot,2PT Field Goal,20171103,WAS,CLE,21700122,634,4,1,Mid-Range,Left Side,L,16-24 ft.,-181,11,45,18,TRUE,FALSE,F,PF';
+53           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Driving Finger Roll Layup,2PT Field Goal,20171103,WAS,CLE,21700122,627,4,2,Restricted Area,Center,C,Less Than 8 ft.,-6,11,18,1,TRUE,TRUE,F,PF';
+54           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Pullup Jump shot,3PT Field Goal,20171103,WAS,CLE,21700122,625,4,2,Above the Break 3,Center,C,24+ ft.,-90,281,53,29,TRUE,TRUE,F,PF';
+55           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Reverse Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,615,4,3,Restricted Area,Center,C,Less Than 8 ft.,8,4,43,0,TRUE,TRUE,F,PF';
+56           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Putback Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,601,4,4,Restricted Area,Center,C,Less Than 8 ft.,0,-6,40,0,TRUE,FALSE,F,PF';
+57           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,599,4,4,Restricted Area,Center,C,Less Than 8 ft.,-14,17,44,2,TRUE,FALSE,F,PF';
+58           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Turnaround Fadeaway shot,2PT Field Goal,20171103,WAS,CLE,21700122,595,4,5,Mid-Range,Left Side Center,LC,16-24 ft.,-126,115,25,17,TRUE,FALSE,F,PF';
+59           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Turnaround Fadeaway shot,2PT Field Goal,20171103,WAS,CLE,21700122,592,4,6,Mid-Range,Right Side,R,8-16 ft.,135,6,2,13,TRUE,TRUE,F,PF';
+60           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Driving Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,589,4,6,Restricted Area,Center,C,Less Than 8 ft.,3,8,41,0,TRUE,TRUE,F,PF';
+61           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Turnaround Jump Shot,2PT Field Goal,20171103,WAS,CLE,21700122,572,4,8,Mid-Range,Right Side,R,8-16 ft.,106,113,7,15,TRUE,TRUE,F,PF';
+62           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Running Reverse Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,537,4,10,Restricted Area,Center,C,Less Than 8 ft.,0,1,42,0,TRUE,TRUE,F,PF';
+63           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Step Back Jump shot,2PT Field Goal,20171103,WAS,CLE,21700122,514,3,0,Mid-Range,Left Side Center,LC,16-24 ft.,-136,113,2,17,TRUE,TRUE,F,PF';
+64           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Turnaround Fadeaway shot,2PT Field Goal,20171103,WAS,CLE,21700122,505,3,0,In The Paint (Non-RA),Center,C,8-16 ft.,-62,132,31,14,TRUE,TRUE,F,PF';
+65           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Turnaround Fadeaway shot,2PT Field Goal,20171103,WAS,CLE,21700122,492,3,1,Mid-Range,Right Side,R,8-16 ft.,129,0,24,12,TRUE,TRUE,F,PF';
+66           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Fadeaway Jump Shot,3PT Field Goal,20171103,WAS,CLE,21700122,458,3,3,Left Corner 3,Left Side,L,24+ ft.,-234,10,9,23,TRUE,FALSE,F,PF';
+67           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Fadeaway Jump Shot,2PT Field Goal,20171103,WAS,CLE,21700122,408,3,6,Restricted Area,Center,C,Less Than 8 ft.,0,-6,35,0,TRUE,TRUE,F,PF';
+68           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Putback Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,385,3,7,Restricted Area,Center,C,Less Than 8 ft.,0,-6,53,0,TRUE,TRUE,F,PF';
+69           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,352,3,10,Restricted Area,Center,C,Less Than 8 ft.,9,2,42,0,TRUE,TRUE,F,PF';
+70           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Pullup Jump shot,3PT Field Goal,20171103,WAS,CLE,21700122,344,3,11,Above the Break 3,Left Side Center,LC,24+ ft.,-190,167,21,25,TRUE,FALSE,F,PF';
+71           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Hook Shot,2PT Field Goal,20171103,WAS,CLE,21700122,330,2,0,In The Paint (Non-RA),Left Side,L,8-16 ft.,-59,100,6,11,TRUE,FALSE,F,PF';
+72           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Driving Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,318,2,0,Restricted Area,Center,C,Less Than 8 ft.,-2,5,38,0,TRUE,TRUE,F,PF';
+73           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,293,2,2,Restricted Area,Center,C,Less Than 8 ft.,3,17,19,1,TRUE,TRUE,F,PF';
+74           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Pullup Jump shot,2PT Field Goal,20171103,WAS,CLE,21700122,289,2,2,Mid-Range,Left Side Center,LC,16-24 ft.,-89,148,36,17,TRUE,FALSE,F,PF';
+75           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Pullup Jump shot,2PT Field Goal,20171103,WAS,CLE,21700122,282,2,3,Mid-Range,Right Side Center,RC,16-24 ft.,128,151,24,19,TRUE,FALSE,F,PF';
+76           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Step Back Jump shot,2PT Field Goal,20171103,WAS,CLE,21700122,271,2,3,Mid-Range,Left Side,L,16-24 ft.,-186,120,59,22,TRUE,TRUE,F,PF';
+77           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Pullup Jump shot,3PT Field Goal,20171103,WAS,CLE,21700122,133,1,0,Above the Break 3,Right Side Center,RC,24+ ft.,89,250,51,26,TRUE,TRUE,F,PF';
+78           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Missed Shot,Turnaround Jump Shot,2PT Field Goal,20171103,WAS,CLE,21700122,125,1,2,Mid-Range,Left Side,L,8-16 ft.,-151,-6,8,15,TRUE,FALSE,F,PF';
+79           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Driving Dunk Shot,2PT Field Goal,20171103,WAS,CLE,21700122,105,1,3,Restricted Area,Center,C,Less Than 8 ft.,0,16,0,1,TRUE,TRUE,F,PF';
+80           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Driving Dunk Shot,2PT Field Goal,20171103,WAS,CLE,21700122,50,1,7,Restricted Area,Center,C,Less Than 8 ft.,13,6,31,1,TRUE,TRUE,F,PF';
+81           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Driving Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,47,1,7,Restricted Area,Center,C,Less Than 8 ft.,-2,9,51,0,TRUE,TRUE,F,PF';
+82           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Turnaround Hook Shot,2PT Field Goal,20171103,WAS,CLE,21700122,36,1,9,Restricted Area,Center,C,Less Than 8 ft.,5,11,11,1,TRUE,TRUE,F,PF';
+83           put '2018,2017-18,1610612739,2544,Shot Chart Detail,LeBron James,Cleveland Cavalier,Made Shot,Running Layup Shot,2PT Field Goal,20171103,WAS,CLE,21700122,32,1,9,Restricted Area,Center,C,Less Than 8 ft.,1,26,39,2,TRUE,TRUE,F,PF';
+84           put '2016,2015-16,1610612739,2544,Shot Chart Detail,Stephen Curry,Cleveland Cavalier,Made Shot,Turnaround Fadeaway shot,2PT Field Goal,20160110,WAS,CLE,21700122,653,4,0,In The Paint (Non-RA),Center,C,Less Than 8 ft.,-45,49,52,6,TRUE,TRUE,F,PF';
+85           put '2016,2015-16,1610612739,2544,Shot Chart Detail,Stephen Curry,Cleveland Cavalier,Missed Shot,Turnaround Jump Shot,2PT Field Goal,20160110,WAS,CLE,21700122,641,4,1,Mid-Range,Right Side,R,8-16 ft.,111,55,9,12,TRUE,FALSE,F,PF';
+86           put '2016,2015-16,1610612739,2544,Shot Chart Detail,Stephen Curry,Cleveland Cavalier,Missed Shot,Turnaround Jump Shot,2PT Field Goal,20160110,WAS,CLE,21700122,634,4,1,Mid-Range,Left Side,L,16-24 ft.,-181,11,45,18,TRUE,FALSE,F,PF';
+87         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref raw (/tmp/work/r_fadc3944064a4114a29ace0b27b3e763/NBA_04_22_Shots.csv)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+88         filename raw clear;
+NOTE: Fileref RAW cleared.
+89
+90         /* Pointers */
+91         LIBNAME Data '.';
+NOTE: Library DATA assigned path=..
+92
+93         /* Data Import ------------------------------------------------------------- */
+94         /* Raw Data saved in RAWData folder as CSV */
+95         /* Smaller Data */
+96         PROC IMPORT DATAFILE='./NBA_19_22_Shots.csv'
+97         	DBMS=CSV
+98         	OUT=Data.NBAShots
+99         	REPLACE;
+100        RUN;
+NOTE: PROC IMPORT datafile=./NBA_19_22_Shots.csv out=DATA.NBASHOTS
+
+NOTE: Variable nameZone character length inferred from first 20 rows was 16, but a later row contains a value of length 17; the full value is stored and its declared length stays 16. Specify GUESSINGROWS=MAX (or a larger number) on PROC IMPORT for the declared length to cover every row.
+34 rows created in DATA.NBASHOTS from ./NBA_19_22_Shots.csv.
+NOTE: DATA.NBASHOTS data set was successfully created.
+101
+102        /* Larger Data */
+103        PROC IMPORT DATAFILE='./NBA_04_22_Shots.csv'
+104        	DBMS=CSV
+105        	OUT=Data.NBAShots_Large
+106        	REPLACE;
+107        RUN;
+NOTE: PROC IMPORT datafile=./NBA_04_22_Shots.csv out=DATA.NBASHOTS_LARGE
+
+NOTE: Variable namePlayer character length inferred from first 20 rows was 12, but a later row contains a value of length 13; the full value is stored and its declared length stays 12. Specify GUESSINGROWS=MAX (or a larger number) on PROC IMPORT for the declared length to cover every row.
+NOTE: Variable nameZone character length inferred from first 20 rows was 16, but a later row contains a value of length 17; the full value is stored and its declared length stays 16. Specify GUESSINGROWS=MAX (or a larger number) on PROC IMPORT for the declared length to cover every row.
+37 rows created in DATA.NBASHOTS_LARGE from ./NBA_04_22_Shots.csv.
+NOTE: DATA.NBASHOTS_LARGE data set was successfully created.
+108
+109        /* LeBron Subset ------------------------------------------------------------*/
+110        DATA Data.LeBron_Shots_Career;
+111        	SET Data.NBASHOTS_Large;
+112        	WHERE namePlayer = "LeBron James";
+113        RUN;
+NOTE: DATA DATA.LEBRON_SHOTS_CAREER
+
+
+NOTE: There were 34 observations read from the data set DATA.NBASHOTS_LARGE.
+      WHERE namePlayer='LeBron James';
+NOTE: The data set DATA.LEBRON_SHOTS_CAREER has 34 observations and 29 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+114
+115        DATA Data.LeBron_Shots_LAL;
+116        	SET Data.NBASHOTS;
+117        	WHERE namePlayer = "LeBron James";
+118        RUN;
+NOTE: DATA DATA.LEBRON_SHOTS_LAL
+
+
+NOTE: There were 34 observations read from the data set DATA.NBASHOTS.
+      WHERE namePlayer='LeBron James';
+NOTE: The data set DATA.LEBRON_SHOTS_LAL has 34 observations and 29 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+119
+120        /* LeBron 57 pts (11/3/2017) ------------------------------------------------*/
+121        DATA Data.LeBron_Cavs_High;
+122        	SET Data.LeBron_Shots_Career;
+123        	WHERE dateGame = 20171103;
+124        RUN;
+NOTE: DATA DATA.LEBRON_CAVS_HIGH
+
+
+NOTE: There were 34 observations read from the data set DATA.LEBRON_SHOTS_CAREER.
+      WHERE dateGame=20171103;
+NOTE: The data set DATA.LEBRON_CAVS_HIGH has 34 observations and 29 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+125
+126        /*export data to file called LeBron.csv*/
+127        PROC EXPORT DATA=Data.LeBron_Cavs_High
+128            OUTFILE="./LeBron.csv"
+129            DBMS=CSV
+130            REPLACE;
+131        RUN;
+NOTE: PROC EXPORT data=DATA.LEBRON_CAVS_HIGH outfile=./LeBron.csv
+
+34 records created in ./LeBron.csv from DATA.LEBRON_CAVS_HIGH.
+NOTE: "./LeBron.csv" file was successfully created.
+132
+133        /* 2015-16 Season ------------------------------------------------------------*/
+134        DATA Data.NBA_2016;
+135        	SET Data.NBASHOTS_Large;
+136        	WHERE slugSeason = "2015-16";
+137        RUN;
+NOTE: DATA DATA.NBA_2016
+
+
+NOTE: There were 3 observations read from the data set DATA.NBASHOTS_LARGE.
+      WHERE slugSeason='2015-16';
+NOTE: The data set DATA.NBA_2016 has 3 observations and 29 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+138
+139        /*export data to file called data.csv*/
+140        PROC EXPORT DATA=Data.NBA_2016
+141            OUTFILE="./NBA16.csv"
+142            DBMS=CSV
+143            REPLACE;
+144        RUN;
+NOTE: PROC EXPORT data=DATA.NBA_2016 outfile=./NBA16.csv
+
+3 records created in ./NBA16.csv from DATA.NBA_2016.
+NOTE: "./NBA16.csv" file was successfully created.
